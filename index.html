@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Jaan ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Dancing Script', cursive;
+      background: linear-gradient(135deg, #ffb6c1, #d8bfd8);
+      color: #3b0a45;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      width: 80%;
+      max-width: 700px;
+      text-align: center;
+      font-size: 1.6rem;
+      line-height: 2.3rem;
+      opacity: 0;
+      transform: translateX(100%);
+      transition: all 1s ease;
+    }
+
+    .active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    #nextBtn {
+      margin-top: 30px;
+      padding: 10px 30px;
+      font-size: 1.2rem;
+      background: #fff;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      color: #3b0a45;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      display: none;
+      transition: all 0.3s ease;
+    }
+
+    #nextBtn:hover {
+      background: #f5c5e0;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div id="slides"></div>
+
+  <script>
+    const slidesText = [
+      `jannnnnnn\nfirst of all about the painn 😕😕\nall sudden kyu hua ye ????\nabbhi kaisi hai bacchaaa , it might be cz of bloating , aapne dhang se khana anhi khaya na , isilye hua hogaaaaa , dw ! its nothing !!\nkal acche se paani pena thaaki accha feel hoga , \nso what i was saying is ki ,`,
+
+      `ye sab kya ho rha tha jaan humare sath\nhum aisa kyu karte hai re !?\nwe both suffer iss chiz k vajha se \nboht zyaada lad rhe hai re hum , roz ek na ek chiz se hota hi hai , abb tho roz hi ho rha haina ?\npata nhi kyu hum aisa hogaye \nconclusion k baad bhi hume ladna hai \nconclusion se phle bhi samjte nhi ek dusre ko \ndw abse we should make sure that vo understanding aye , like how i said jo jaise feel hua tabbhi boldo \ndont keep it with you jaan , i wont either.\n(iss topic k baare mai zyada kuch nhi likna)`,
+
+      `The mai reason im writing this is YOUUUUU~\ntum na what i feel is , ur that girl who deserves love and care , tumhe vo baccha wala feeling passnd hai , but due to alot of xyz reason u end up acting tuff \nUk acting tuff isnt u re , its not you , \nI STILL REMEMBER starting mai jab tumne bola tuje bacche jaisa treat karna hai , i was so happy ki i got a gf like my type 🥹🦋\nmai bhoth kush hogya \nik abhi tum aisa kyu hogai ho , its me who has uk kinda failed in keeping that environment for you\nmujhe bolna nhi hai , mai karke dikaunga jaan tere liye 🥹🦋 \ndw meri chinnaaaaa , you deserve everything`,
+
+      `You are so perfect re ! \nlike you are trying to do utna sab \nyou have so much in your head , like sooooooo much in your head , \nJEE , FAMILY , ME , CARRER , SCHOOL , MUSIC \nitnaaa sab karr rhi hai mera bachhaaaaa 🥹\nIM SO PROUD OF YOU RE 🥹🧿\nits a bad time namya , dw babes\nYOU are really reallyyyy good ! better ! best !!!\nI love you so much re \nI LOVE YOU FOR WHO YOU ARE , i want to be friends with your friends tooo , they are too good ! kal tumne bola na i feel un-intrested , nOOOOO muje tho pasand hai , everytime u involve me with them i love it ! \nMUJE VO FEELING AATI HAI UK ki she is involving me tooo , that akkela pann chala jata hai , i feel good re ! \ndont think in that way babes \ni was never really a bad environment to you , maybe the fights we had the problems we faced made you feel like that , but im genuinely not \nim that guy who wants his gf to be extremly happy , mai tho bass tere baare mai sochta hu , us ! happy happy ,\ni fail udhar , dikaane mai , i tired to show but nhi hua , trust me im ur safe spott re \nI always had this feeling uk , before u even come \nmai aisa hi socha tha ill have a partner who will be aisa so open to me , she should feel that closnesss only with me , aisa usko pura  duniya parishann karr diya hoga na , fir bhi she will feel relived when she is with me ! \ni tried to give that , but kahi na kahi when i keep my thoughts and opinion , and jab ye fights hua , it made u distant from me \nnow you love me , but you dont have that comfortness with me ! \nim so sorry for that re \ni totally understand it now , ye chiz muje perfectly karna haina , then i want your help tooo baccha , be open with me , and try , kyuki im ready with my things ki kaise and all \nbut agar tumhi open up nhi hogi then how can i provide u that comfy ness`,
+
+      `Uk ek aur reason kya hua , lately i have been so stressd due to my startup , kya hua na abhi , mai vo karne se ek mahine se darr rha tha , itne din i was blank , uk 17th sep was my pitch uske baad ek week i was gonna do i almost orderd it , sab plan k issab se chal rha tha , but ! but- \ndarrr, i analaized so much things and came to a theoritical conclusion that its not worth the rizk \nso it made me week andar se , i had so much going on lately , but i do understand ki ek jagah ki chize dusri jagah pe dalni nhi chaiye , i never uk told u this itne din se , abhi recently bola , vo chiz.`,
+
+      `Im sorry baccha , unknowingly kiya hai maine aisa , i never ever willingly did like that ki tum merse dur reh dont expect from me ! \ni wish i had wrote all me imaginations in 11th and 12th , i always imgained kaise rehna hai with my gf \ni have tried it , but alag alag reason se vaisa nhi ho paya \njab tumne bola na , i dint provide u that environment , muje bhoth bura laga , ki aisa kyu feel karr rhi hai , balki maine tho socha tha ki ill provide everything i hv to her \nI did ! i never left anything less to give you , but vo ho nhi payaaa , its okiesss \nabse i will try more and more jitna extreme thak ho sake utna ill give my best ! \nabb thak i failed in giving that , i wasnt that enough , im sorry janau , i will be betterr for u re 🥺\ni will be that man ! \nits a promise 🤞🏻...\n(please hann think me as a safe spot first , u will get comfy with me)`
+    ];
+
+    const slidesContainer = document.getElementById('slides');
+    let currentSlide = 0;
+
+    function createSlide(text) {
+      const container = document.createElement('div');
+      container.classList.add('container');
+
+      const paragraph = document.createElement('div');
+      container.appendChild(paragraph);
+
+      const nextBtn = document.createElement('button');
+      nextBtn.id = 'nextBtn';
+      nextBtn.textContent = 'Next →';
+      nextBtn.addEventListener('click', () => {
+        showNextSlide();
+      });
+      container.appendChild(nextBtn);
+
+      slidesContainer.appendChild(container);
+
+      typeWriterEffect(paragraph, text, nextBtn);
+      setTimeout(() => container.classList.add('active'), 200);
+    }
+
+    function typeWriterEffect(element, text, nextBtn) {
+      let i = 0;
+      const speed = 40;
+      function type() {
+        if (i < text.length) {
+          element.innerHTML += text.charAt(i) === '\n' ? '<br>' : text.charAt(i);
+          i++;
+          setTimeout(type, speed);
+        } else {
+          nextBtn.style.display = 'inline-block';
+        }
+      }
+      type();
+    }
+
+    function showNextSlide() {
+      slidesContainer.innerHTML = '';
+      if (currentSlide < slidesText.length - 1) {
+        currentSlide++;
+        createSlide(slidesText[currentSlide]);
+      } else {
+        slidesContainer.innerHTML = '<div class="container active">That’s all, my Jaan ❤️</div>';
+      }
+    }
+
+    createSlide(slidesText[currentSlide]);
+  </script>
+</body>
+</html>
